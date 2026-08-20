@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FECUT! CREA 2026</title>
     <style>
         /* --- RESET Y CONFIGURACIÓN BASE --- */
@@ -12,21 +12,40 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
         html {
             scroll-behavior: smooth;
         }
         body {
             color: #F5F2F7;
             line-height: 1.6;
-            min-height: 100vh;
             background-color: #0F011F;
-            /* FONDO DIRECTO EN EL BODY - Solución más confiable */
-            background-image: url('fondo.png');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- FONDO FIJO CON IMAGEN - SOLUCIÓN DEFINITIVA PARA MÓVILES --- */
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh; /* Altura dinámica para móviles */
+            z-index: -1;
+            overflow: hidden;
+        }
+        .background-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
         }
 
         /* --- BARRA SUPERIOR (SOLO HASHTAG) --- */
@@ -52,6 +71,7 @@
         /* --- SECCIÓN HERO (INICIO) --- */
         .hero {
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -155,6 +175,7 @@
         /* --- SECCIONES EN PROCESO --- */
         .content-section {
             min-height: 80vh;
+            min-height: 80dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -235,7 +256,7 @@
             .hero h1 { font-size: clamp(1.3rem, 7vw, 2rem); }
             .hero p { font-size: clamp(0.95rem, 3.5vw, 1.2rem); padding: 0 10px; }
             .btn { padding: 12px 25px; font-size: 1rem; }
-            .content-section { padding: 60px 15px; min-height: 70vh; }
+            .content-section { padding: 60px 15px; min-height: 70vh; min-height: 70dvh; }
             .content-section h2 { font-size: clamp(1.8rem, 7vw, 2.2rem); }
             .content-section p { font-size: clamp(0.95rem, 3vw, 1.1rem); }
             .footer { padding: 25px 15px; }
@@ -264,6 +285,11 @@
     </style>
 </head>
 <body>
+
+    <!-- FONDO FIJO CON IMAGEN -->
+    <div class="background-image">
+        <img src="fondo.png" alt="Fondo FECUT CREA 2026">
+    </div>
 
     <!-- BARRA SUPERIOR (Solo Hashtag) -->
     <header class="top-bar">
