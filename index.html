@@ -19,25 +19,14 @@
             color: #F5F2F7;
             line-height: 1.6;
             min-height: 100vh;
-            position: relative;
             background-color: #0F011F;
+            /* FONDO DIRECTO EN EL BODY - Solución más confiable */
+            background-image: url('fondo.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             overflow-x: hidden;
-        }
-
-        /* --- FONDO FIJO CON IMAGEN QUE CUBRE TODO --- */
-        .background-image {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        .background-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* CAMBIO: Cubre toda el área sin dejar espacios */
-            object-position: center center;
         }
 
         /* --- BARRA SUPERIOR (SOLO HASHTAG) --- */
@@ -275,11 +264,6 @@
     </style>
 </head>
 <body>
-
-    <!-- FONDO FIJO CON IMAGEN QUE CUBRE TODO -->
-    <div class="background-image">
-        <img src="fondo.png" alt="Fondo FECUT CREA 2026">
-    </div>
 
     <!-- BARRA SUPERIOR (Solo Hashtag) -->
     <header class="top-bar">
