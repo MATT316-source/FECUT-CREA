@@ -2,41 +2,37 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FECUT! CREA 2026</title>
     <style>
-        /* --- RESET Y CONFIGURACIÓN BASE --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow-x: hidden;
-        }
         html {
             scroll-behavior: smooth;
+        }
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
         }
         body {
             color: #F5F2F7;
             line-height: 1.6;
             background-color: #0F011F;
             position: relative;
+            min-height: 100vh;
         }
 
-        /* --- FONDO FIJO CON IMAGEN - SOLUCIÓN DEFINITIVA PARA MÓVILES --- */
         .background-image {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
+            width: 100vw;
             height: 100vh;
-            height: 100dvh; /* Altura dinámica para móviles */
+            height: 100dvh;
             z-index: -1;
             overflow: hidden;
         }
@@ -48,7 +44,6 @@
             display: block;
         }
 
-        /* --- BARRA SUPERIOR (SOLO HASHTAG) --- */
         .top-bar {
             position: fixed;
             top: 0;
@@ -68,10 +63,8 @@
             display: inline-block;
         }
 
-        /* --- SECCIÓN HERO (INICIO) --- */
         .hero {
             min-height: 100vh;
-            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -80,7 +73,6 @@
             padding: 120px 20px 50px;
         }
         
-        /* --- LOGO PRINCIPAL (LIMPIO CON EFECTO HOVER) --- */
         .hero-logo {
             max-width: 600px;
             width: 100%;
@@ -96,10 +88,8 @@
         .hero h1 {
             font-size: clamp(1.5rem, 5vw, 3rem);
             font-weight: 900;
-            line-height: 1.1;
             margin-bottom: 20px;
             color: #F5F2F7;
-            word-wrap: break-word;
         }
         .hero p {
             font-size: clamp(1rem, 3vw, 1.5rem);
@@ -109,7 +99,6 @@
             padding: 0 15px;
         }
         
-        /* --- BOTÓN CONOCE MÁS --- */
         .btn {
             padding: 15px 40px;
             font-size: clamp(1rem, 2.5vw, 1.1rem);
@@ -121,7 +110,6 @@
             text-decoration: none;
             transition: all 0.3s ease;
             display: inline-block;
-            cursor: pointer;
         }
         .btn:hover {
             color: #FF2F92;
@@ -130,7 +118,6 @@
             box-shadow: 0 8px 25px rgba(255, 47, 146, 0.4);
         }
 
-        /* --- MENÚ DE NAVEGACIÓN PRINCIPAL --- */
         .main-menu {
             position: sticky;
             top: 60px;
@@ -147,7 +134,6 @@
             color: #F5F2F7;
             font-size: 1.5rem;
             cursor: pointer;
-            padding: 10px;
         }
         .main-menu ul {
             list-style: none;
@@ -160,22 +146,283 @@
             text-decoration: none;
             color: #F5F2F7;
             font-size: clamp(0.9rem, 2vw, 1.1rem);
-            font-weight: 500;
-            transition: all 0.3s ease;
             padding: 5px 10px;
-            display: inline-block;
         }
         .main-menu a:hover {
             background: linear-gradient(90deg, #9BFF00, #A855F7, #FFE600, #FF2F92, #A855F7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            font-weight: 700;
         }
 
-        /* --- SECCIONES EN PROCESO --- */
+        .quienes-somos {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .quienes-container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .quienes-box {
+            position: relative;
+            background: rgba(15, 1, 31, 0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .quienes-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 30px;
+            padding: 3px;
+            background: linear-gradient(135deg, #FF2F92, #A855F7, #FF7A21, #FF2F92);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .quienes-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .quienes-title .white {
+            color: #F5F2F7;
+            display: block;
+        }
+        .quienes-title .gradient {
+            background: linear-gradient(90deg, #FF7A21, #FF2F92);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            font-weight: 400;
+        }
+
+        .title-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFE600, #A855F7);
+            margin: 20px auto 30px;
+            border-radius: 2px;
+        }
+
+        .quienes-text {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            line-height: 1.8;
+            color: #F5F2F7;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .quienes-text strong {
+            color: #FF2F92;
+            font-weight: 600;
+        }
+
+        .circle-section {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .circle-container {
+            position: relative;
+            width: 100%;
+            height: 750px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .center-circle {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            z-index: 10;
+            background: transparent;
+        }
+
+        .center-circle::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #FF2F92, #00C8D7, #9BFF00, #FFE600, #FF7A21);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .center-circle h3 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            background: linear-gradient(90deg, #A855F7, #9BFF00, #FFE600, #FF7A21);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .center-circle p {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            color: #F5F2F7;
+            font-weight: 500;
+        }
+
+        /* Elementos alrededor - LAYOUT: línea → círculo → texto */
+        .circle-item {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .circle-item-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .circle-item:hover .circle-item-icon {
+            transform: scale(1.1);
+        }
+
+        .color-rosa { border-color: #FF2F92; background: rgba(255, 47, 146, 0.15); }
+        .color-azul { border-color: #00C8D7; background: rgba(0, 200, 215, 0.15); }
+        .color-verde { border-color: #9BFF00; background: rgba(155, 255, 0, 0.15); }
+        .color-amarillo { border-color: #FFE600; background: rgba(255, 230, 0, 0.15); }
+        .color-naranja { border-color: #FF7A21; background: rgba(255, 122, 33, 0.15); }
+
+        .circle-item-text {
+            font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+            color: #F5F2F7;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* Posiciones ajustadas para layout línea → círculo → texto */
+        /* Item 1: Arriba centro - línea va hacia arriba */
+        .item-1 { 
+            top: 8%; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            flex-direction: column;
+        }
+        .item-1 .circle-item-text {
+            margin-top: 8px;
+        }
+
+        /* Item 2: Arriba derecha - línea va hacia la izquierda */
+        .item-2 { 
+            top: 18%; 
+            right: 8%;
+            flex-direction: row-reverse;
+        }
+
+        /* Item 3: Centro derecha - línea va hacia la izquierda */
+        .item-3 { 
+            top: 42%; 
+            right: 5%;
+            flex-direction: row-reverse;
+        }
+
+        /* Item 4: Abajo derecha - línea va hacia la izquierda */
+        .item-4 { 
+            bottom: 18%; 
+            right: 8%;
+            flex-direction: row-reverse;
+        }
+
+        /* Item 5: Abajo centro - línea va hacia abajo */
+        .item-5 { 
+            bottom: 8%; 
+            left: 50%; 
+            transform: translateX(-50%);
+            flex-direction: column-reverse;
+        }
+        .item-5 .circle-item-text {
+            margin-bottom: 8px;
+        }
+
+        /* Item 6: Abajo izquierda - línea va hacia la derecha */
+        .item-6 { 
+            bottom: 18%; 
+            left: 8%;
+            flex-direction: row;
+        }
+
+        /* Item 7: Centro izquierda - línea va hacia la derecha */
+        .item-7 { 
+            top: 42%; 
+            left: 5%;
+            flex-direction: row;
+        }
+
+        /* Item 8: Arriba izquierda - línea va hacia la derecha */
+        .item-8 { 
+            top: 18%; 
+            left: 8%;
+            flex-direction: row;
+        }
+
+        .connector-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .connector-lines line {
+            stroke-width: 2;
+            stroke-dasharray: 5,5;
+            opacity: 0.8;
+        }
+
         .content-section {
             min-height: 80vh;
-            min-height: 80dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -183,130 +430,71 @@
             text-align: center;
             padding: 100px 20px;
             position: relative;
-            z-index: 1;
         }
         .content-section h2 {
             font-size: clamp(2rem, 6vw, 2.5rem);
             margin-bottom: 20px;
             color: #F5F2F7;
             text-shadow: 0 2px 15px rgba(0,0,0,0.9);
-            padding: 0 10px;
         }
         .content-section p {
             font-size: clamp(1rem, 2.5vw, 1.2rem);
             color: #cccccc;
             font-style: italic;
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-            padding: 0 15px;
         }
 
-        /* --- FOOTER --- */
         .footer {
             text-align: center;
             padding: 30px 20px;
             background: rgba(10, 0, 21, 0.9);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(255,255,255,0.1);
             color: #888;
-            font-size: clamp(0.8rem, 2vw, 0.9rem);
             position: relative;
-            z-index: 1;
-        }
-
-        /* --- MEDIA QUERIES PARA RESPONSIVE --- */
-        @media screen and (max-width: 1024px) {
-            .hero { padding: 100px 20px 50px; }
-            .hero-logo { max-width: 500px; }
-            .content-section { padding: 80px 20px; }
         }
 
         @media screen and (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-                position: absolute;
-                right: 20px;
-                top: 50%;
-                transform: translateY(-50%);
-            }
-            .main-menu ul {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                gap: 10px;
-                padding-top: 15px;
-            }
+            .menu-toggle { display: block; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+            .main-menu ul { display: none; flex-direction: column; width: 100%; gap: 10px; padding-top: 15px; }
             .main-menu ul.active { display: flex; }
-            .main-menu { padding: 15px 20px; }
-            .main-menu a {
-                text-align: center;
-                padding: 10px;
-                width: 100%;
-            }
-            .hero-logo { max-width: 400px; margin-bottom: 25px; }
-            .hero h1 { margin-bottom: 15px; }
-            .hero p { margin-bottom: 30px; }
-            .btn { padding: 12px 30px; }
+            .main-menu a { text-align: center; padding: 10px; width: 100%; }
+            .hero-logo { max-width: 350px; }
+            .hero h1 { font-size: clamp(1.5rem, 8vw, 2.5rem); }
+            .hero p { font-size: clamp(0.95rem, 4vw, 1.2rem); }
+            
+            .quienes-box { padding: 40px 25px; border-radius: 20px; }
+            .quienes-title { letter-spacing: 4px; }
+            
+            .circle-container { height: auto; flex-direction: column; gap: 30px; }
+            .center-circle { position: relative; width: 250px; height: 250px; }
+            .circle-item { position: relative; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; transform: none !important; flex-direction: row !important; }
+            .connector-lines { display: none; }
         }
 
         @media screen and (max-width: 480px) {
-            .top-bar { padding: 12px 15px; text-align: center; }
-            .menu-toggle { right: 10px; }
             .hero { padding: 100px 15px 40px; }
-            .hero-logo { max-width: 320px; margin-bottom: 20px; }
-            .hero h1 { font-size: clamp(1.3rem, 7vw, 2rem); }
-            .hero p { font-size: clamp(0.95rem, 3.5vw, 1.2rem); padding: 0 10px; }
-            .btn { padding: 12px 25px; font-size: 1rem; }
-            .content-section { padding: 60px 15px; min-height: 70vh; min-height: 70dvh; }
-            .content-section h2 { font-size: clamp(1.8rem, 7vw, 2.2rem); }
-            .content-section p { font-size: clamp(0.95rem, 3vw, 1.1rem); }
-            .footer { padding: 25px 15px; }
-        }
-
-        @media screen and (max-width: 360px) {
             .hero-logo { max-width: 280px; }
-            .hero h1 { font-size: clamp(1.1rem, 8vw, 1.8rem); }
-            .hero p { font-size: 0.9rem; }
-            .btn { padding: 10px 20px; font-size: 0.95rem; }
-            .main-menu a { font-size: 0.9rem; }
-        }
-
-        @media screen and (max-width: 320px) {
-            .hero-logo { max-width: 250px; }
-            .hero h1 { font-size: 1rem; }
-            .content-section h2 { font-size: 1.6rem; }
-        }
-
-        @media screen and (max-height: 500px) and (orientation: landscape) {
-            .hero { min-height: auto; padding: 100px 20px 30px; }
-            .hero-logo { max-width: 300px; margin-bottom: 15px; }
-            .hero h1 { font-size: clamp(1.2rem, 4vw, 2rem); margin-bottom: 10px; }
-            .hero p { font-size: clamp(0.9rem, 2vw, 1.1rem); margin-bottom: 20px; }
+            .content-section { padding: 60px 15px; }
+            .quienes-box { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- FONDO FIJO CON IMAGEN -->
     <div class="background-image">
         <img src="fondo.png" alt="Fondo FECUT CREA 2026">
     </div>
 
-    <!-- BARRA SUPERIOR (Solo Hashtag) -->
     <header class="top-bar">
         <a href="#" class="hashtag-logo">#FECUTCREA2026</a>
     </header>
 
-    <!-- SECCIÓN HERO (Inicio) -->
     <section id="inicio" class="hero">
-        <!-- LOGO PRINCIPAL -->
         <img src="FECUT CREA 2026 LOGO.png" alt="FECUT! CREA 2026 Logo" class="hero-logo">
-        
         <h1>Tu Espacio Creativo</h1>
         <p>Meeting creativo que une moda, cultura y disciplinas artísticas.</p>
         <a href="#quienes-somos" class="btn">Conoce Más</a>
     </section>
 
-    <!-- MENÚ DE NAVEGACIÓN -->
     <nav class="main-menu">
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
         <ul id="menuList">
@@ -320,10 +508,109 @@
         </ul>
     </nav>
 
-    <!-- SECCIONES EN PROCESO -->
-    <section id="quienes-somos" class="content-section">
-        <h2>Quiénes Somos</h2>
-        <p>En proceso de creación...</p>
+    <section id="quienes-somos" class="quienes-somos">
+        <div class="quienes-container">
+            <div class="quienes-box">
+                <h2 class="quienes-title">
+                    <span class="white">¿QUIÉNES</span>
+                    <span class="gradient">SOMOS?</span>
+                </h2>
+                <div class="title-line"></div>
+                <p class="quienes-text">
+                    <strong>FECUT CREA</strong> es un meeting creativo que une moda, cultura y disciplinas artísticas en un mismo espacio.
+                </p>
+                <p class="quienes-text">
+                    Creamos un punto de encuentro para estudiantes, profesionales, instituciones y marcas que comparten la pasión por crear, aprender y colaborar.
+                </p>
+                <p class="quienes-text">
+                    Impulsamos el talento, la formación, la identidad y la comunidad a través de experiencias que inspiran y generan nuevas oportunidades.
+                </p>
+            </div>
+
+            <div class="circle-section">
+                <div class="circle-container">
+                    <svg class="connector-lines" viewBox="0 0 1000 750">
+                        <defs>
+                            <mask id="ring-mask">
+                                <rect width="100%" height="100%" fill="white" />
+                                <circle cx="500" cy="375" r="142" fill="black" />
+                            </mask>
+                        </defs>
+                        <g mask="url(#ring-mask)">
+                            <!-- Item 1: Fotografía (Rosa) - línea hacia arriba -->
+                            <line x1="500" y1="375" x2="500" y2="110" stroke="#FF2F92" />
+                            <!-- Item 2: Workshops (Azul) - línea hacia la izquierda -->
+                            <line x1="500" y1="375" x2="810" y2="165" stroke="#00C8D7" />
+                            <!-- Item 3: Conferencias (Verde) - línea hacia la izquierda -->
+                            <line x1="500" y1="375" x2="860" y2="345" stroke="#9BFF00" />
+                            <!-- Item 4: Expositores (Amarillo) - línea hacia la izquierda -->
+                            <line x1="500" y1="375" x2="810" y2="585" stroke="#FFE600" />
+                            <!-- Item 5: Networking (Naranja) - línea hacia abajo -->
+                            <line x1="500" y1="375" x2="500" y2="640" stroke="#FF7A21" />
+                            <!-- Item 6: Demostraciones (Rosa) - línea hacia la derecha -->
+                            <line x1="500" y1="375" x2="190" y2="585" stroke="#FF2F92" />
+                            <!-- Item 7: Maquillaje (Azul) - línea hacia la derecha -->
+                            <line x1="500" y1="375" x2="140" y2="345" stroke="#00C8D7" />
+                            <!-- Item 8: Editorial (Verde) - línea hacia la derecha -->
+                            <line x1="500" y1="375" x2="190" y2="165" stroke="#9BFF00" />
+                        </g>
+                    </svg>
+
+                    <div class="center-circle">
+                        <h3>MODA<br>Y<br>CULTURA</h3>
+                        <p>En el centro de todo<br>lo que hacemos.</p>
+                    </div>
+
+                    <!-- Item 1: Fotografía (Arriba) -->
+                    <div class="circle-item item-1">
+                        <div class="circle-item-icon color-rosa">📷</div>
+                        <div class="circle-item-text">Fotografía</div>
+                    </div>
+
+                    <!-- Item 2: Workshops (Arriba derecha) -->
+                    <div class="circle-item item-2">
+                        <div class="circle-item-icon color-azul">🛠️</div>
+                        <div class="circle-item-text">Workshops y Talleres</div>
+                    </div>
+
+                    <!-- Item 3: Conferencias (Centro derecha) -->
+                    <div class="circle-item item-3">
+                        <div class="circle-item-icon color-verde">🎤</div>
+                        <div class="circle-item-text">Conferencias</div>
+                    </div>
+
+                    <!-- Item 4: Expositores (Abajo derecha) -->
+                    <div class="circle-item item-4">
+                        <div class="circle-item-icon color-amarillo">🏪</div>
+                        <div class="circle-item-text">Expositores</div>
+                    </div>
+
+                    <!-- Item 5: Networking (Abajo) -->
+                    <div class="circle-item item-5">
+                        <div class="circle-item-icon color-naranja">👥</div>
+                        <div class="circle-item-text">Networking</div>
+                    </div>
+
+                    <!-- Item 6: Demostraciones (Abajo izquierda) -->
+                    <div class="circle-item item-6">
+                        <div class="circle-item-icon color-rosa">🎭</div>
+                        <div class="circle-item-text">Demostraciones en Vivo</div>
+                    </div>
+
+                    <!-- Item 7: Maquillaje (Centro izquierda) -->
+                    <div class="circle-item item-7">
+                        <div class="circle-item-icon color-azul">️</div>
+                        <div class="circle-item-text">Maquillaje</div>
+                    </div>
+
+                    <!-- Item 8: Editorial (Arriba izquierda) -->
+                    <div class="circle-item item-8">
+                        <div class="circle-item-icon color-verde">📚</div>
+                        <div class="circle-item-text">Editorial / Documental</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section id="patrocinadores" class="content-section">
@@ -351,21 +638,16 @@
         <p>En proceso de creación...</p>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <p>© 2026 FECUT! CREA. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- SCRIPT PARA MENÚ RESPONSIVE -->
     <script>
         function toggleMenu() {
-            const menuList = document.getElementById('menuList');
-            menuList.classList.toggle('active');
+            document.getElementById('menuList').classList.toggle('active');
         }
-        
         function closeMenu() {
-            const menuList = document.getElementById('menuList');
-            menuList.classList.remove('active');
+            document.getElementById('menuList').classList.remove('active');
         }
     </script>
 
